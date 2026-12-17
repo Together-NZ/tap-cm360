@@ -31,7 +31,7 @@ REPORT_DIMENSIONS = [
     "placementStrategy", "site", "siteKeyname",
 ]
 REPORT_METRICS = [
-    "clicks", "impressions", "dv360Cost", "totalConversions",
+    "clicks", "impressions", "dv360Cost", "mediaCost", "totalConversions",
     "richMediaVideoFirstQuartileCompletes", "richMediaVideoMidpoints",
     "richMediaVideoThirdQuartileCompletes", "richMediaVideoCompletions",
     "richMediaVideoPlays", "richMediaTrueViewViews",
@@ -41,7 +41,7 @@ INTEGER_METRICS = {
     "richMediaVideoMidpoints", "richMediaVideoThirdQuartileCompletes",
     "richMediaVideoCompletions", "richMediaVideoPlays", "richMediaTrueViewViews",
 }
-FLOAT_METRICS = {"dv360Cost", "totalConversions"}
+FLOAT_METRICS = {"dv360Cost", "mediaCost", "totalConversions"}
 
 
 def _report_fields(include_dv360: bool):
@@ -227,6 +227,7 @@ class CM360ReportStream(Stream):
         th.Property("clicks", th.IntegerType, description="Number of clicks"),
         th.Property("impressions", th.IntegerType, description="Number of impressions"),
         th.Property("dv360Cost", th.NumberType, description="DV360 Cost in account currency"),
+        th.Property("mediaCost", th.NumberType, description="Media cost booked in Campaign Manager 360"),
         th.Property("totalConversions", th.NumberType, description="Total conversions"),
         th.Property("richMediaVideoFirstQuartileCompletes", th.IntegerType, description="Video first quartile completions"),
         th.Property("richMediaVideoMidpoints", th.IntegerType, description="Video midpoint completions"),
